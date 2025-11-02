@@ -1,0 +1,88 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+</head>
+<body>
+    <main>
+        <div class="cal-box">
+            <input type="text">
+            <div class="buttons">
+                <button value="1">1</button>
+                <button value="2">2</button>
+                <button value="3">3</button>
+                <button value="4">4</button>
+                <button value="5">5</button>
+                <button value="6">6</button>
+                <button value="7">7</button>
+                <button value="8">8</button>
+                <button value="9">9</button>
+                <button value="0">0</button>
+                <button value="+">+</button>
+                <button value="-">-</button>
+                <button value="*">*</button>
+                <button value="/">/</button>
+                <button value="=">=</button>
+                <button value="C">C</button>
+            </div>
+        </div>
+    </main>
+</body>
+<style>
+    body{
+        font-family: sans-serif;
+    }
+    .cal-box{
+        margin: 100px;
+        height: 200px;
+        width: 160px;
+        border: 2px solid black;
+        border-radius: 10px;
+        padding: 10px;
+        box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+    .buttons{
+        display: grid;
+        grid-template-columns: repeat(4,1fr);
+        gap: 5px;
+    }
+    input{
+        width: 90%;
+        margin: 5px;
+        margin-top: 20px;
+    }
+</style>
+<script>
+    const buttons = document.querySelectorAll(".buttons button")
+    const input = document.querySelector("input")
+    buttons.forEach(button => {
+        button.addEventListener('click',()=>{
+            if (button.value =="="){
+                try{
+                    eval(input.value)
+                    console.log("Hello")
+                    console.log(eval(input.value))
+                    input.value = eval(input.value)
+                }
+                catch{
+                    input.value = "Error"
+                    window.alert("Please reload page")
+
+                }
+            }
+            else if(button.value == "C"){
+                input.value  -= prev
+            }
+            else{
+                prev= button.value
+                input.value += button.value
+            }
+        })
+    })
+</script>
+</html>
